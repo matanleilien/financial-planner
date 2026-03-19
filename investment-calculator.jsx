@@ -427,18 +427,18 @@ const InfoTooltip = ({ text }) => {
         onClick={() => setOpen(!open)}
         style={{
           cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center",
-          width: 18, height: 18, borderRadius: "50%", background: "rgba(129,140,248,0.2)",
-          color: "#a78bfa", fontSize: 11, fontWeight: 700, userSelect: "none",
+          width: 18, height: 18, borderRadius: "50%", background: "rgba(99,102,241,0.15)",
+          color: "#6366f1", fontSize: 11, fontWeight: 700, userSelect: "none",
         }}
       >?</span>
       {open && (
         <div style={{
           position: "absolute", bottom: "calc(100% + 8px)", left: "50%", transform: "translateX(-50%)",
-          background: "#1e293b", color: "#f8fafc", padding: "10px 14px", borderRadius: 8,
-          fontSize: 12, lineHeight: 1.5, width: 260, zIndex: 100, boxShadow: "0 8px 32px rgba(0,0,0,0.6)", border: "1px solid #334155", direction: "rtl",
+          background: "#1e1b4b", color: "#e0e7ff", padding: "10px 14px", borderRadius: 8,
+          fontSize: 12, lineHeight: 1.5, width: 260, zIndex: 100, boxShadow: "0 8px 24px rgba(0,0,0,0.4)", direction: "rtl",
         }}>
           {text}
-          <div style={{ position: "absolute", bottom: -6, left: "50%", transform: "translateX(-50%) rotate(45deg)", width: 12, height: 12, background: "#1e293b" }} />
+          <div style={{ position: "absolute", bottom: -6, left: "50%", transform: "translateX(-50%) rotate(45deg)", width: 12, height: 12, background: "#1e1b4b" }} />
         </div>
       )}
     </span>
@@ -448,10 +448,10 @@ const InfoTooltip = ({ text }) => {
 const SliderInput = ({ label, value, onChange, min, max, step = 1, suffix = "", info, format }) => (
   <div style={{ marginBottom: 16 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-      <label style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500, display: "flex", alignItems: "center" }}>
+      <label style={{ fontSize: 13, color: "#c7d2fe", fontWeight: 500, display: "flex", alignItems: "center" }}>
         {label}{info && <InfoTooltip text={info} />}
       </label>
-      <span style={{ fontSize: 14, fontWeight: 700, color: "#f8fafc", fontFamily: "'JetBrains Mono', monospace" }}>
+      <span style={{ fontSize: 14, fontWeight: 700, color: "#e0e7ff", fontFamily: "'JetBrains Mono', monospace" }}>
         {format ? format(value) : `${value.toLocaleString()}${suffix}`}
       </span>
     </div>
@@ -461,11 +461,11 @@ const SliderInput = ({ label, value, onChange, min, max, step = 1, suffix = "", 
       style={{
         width: "100%", height: 6, borderRadius: 3, appearance: "none",
         direction: "ltr",
-        background: `linear-gradient(to right, #818cf8 ${((value - min) / (max - min)) * 100}%, #334155 ${((value - min) / (max - min)) * 100}%)`,
+        background: `linear-gradient(to right, #6366f1 ${((value - min) / (max - min)) * 100}%, #312e81 ${((value - min) / (max - min)) * 100}%)`,
         outline: "none", cursor: "pointer",
       }}
     />
-    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "#64748b", marginTop: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "#6366f1", marginTop: 2 }}>
       <span>{min.toLocaleString()}{suffix}</span><span>{max.toLocaleString()}{suffix}</span>
     </div>
   </div>
@@ -473,14 +473,14 @@ const SliderInput = ({ label, value, onChange, min, max, step = 1, suffix = "", 
 
 const Toggle = ({ label, value, onChange, info }) => (
   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-    <span style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500, display: "flex", alignItems: "center" }}>
+    <span style={{ fontSize: 13, color: "#c7d2fe", fontWeight: 500, display: "flex", alignItems: "center" }}>
       {label}{info && <InfoTooltip text={info} />}
     </span>
     <button
       onClick={() => onChange(!value)}
       style={{
         width: 44, height: 24, borderRadius: 12, border: "none", cursor: "pointer",
-        background: value ? "#818cf8" : "#334155", position: "relative", transition: "background 0.2s",
+        background: value ? "#6366f1" : "#312e81", position: "relative", transition: "background 0.2s",
       }}
     >
       <div style={{
@@ -492,23 +492,23 @@ const Toggle = ({ label, value, onChange, info }) => (
 );
 
 const SummaryCard = ({ title, icon, color, items, highlight }) => (
-  <div style={{ background: "rgba(30,41,59,0.7)", border: `1px solid ${color}44`, borderRadius: 14, padding: 20, flex: 1, minWidth: 280, backdropFilter: "blur(16px)", boxShadow: "0 4px 24px rgba(0,0,0,0.3)" }}>
+  <div style={{ background: "rgba(15,12,50,0.7)", border: `1px solid ${color}33`, borderRadius: 14, padding: 20, flex: 1, minWidth: 280, backdropFilter: "blur(12px)" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
       <span style={{ fontSize: 22 }}>{icon}</span>
       <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color }}>{title}</h3>
     </div>
     {highlight && (
-      <div style={{ background: `${color}18`, border: `1px solid ${color}40`, borderRadius: 10, padding: "14px 16px", marginBottom: 16 }}>
-        <div style={{ fontSize: 11, color: `${color}cc`, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.5px" }}>{highlight.label}</div>
-        <div style={{ fontSize: 28, fontWeight: 800, color, fontFamily: "'JetBrains Mono', monospace" }}>{highlight.value}</div>
-        {highlight.sub && <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>{highlight.sub}</div>}
+      <div style={{ background: `${color}15`, border: `1px solid ${color}30`, borderRadius: 10, padding: "12px 16px", marginBottom: 16 }}>
+        <div style={{ fontSize: 11, color: `${color}99`, marginBottom: 4 }}>{highlight.label}</div>
+        <div style={{ fontSize: 26, fontWeight: 800, color, fontFamily: "'JetBrains Mono', monospace" }}>{highlight.value}</div>
+        {highlight.sub && <div style={{ fontSize: 11, color: "#a5b4fc", marginTop: 4 }}>{highlight.sub}</div>}
       </div>
     )}
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       {items.map((item, i) => (
         <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: 12, color: "#94a3b8" }}>{item.label}</span>
-          <span style={{ fontSize: 13, fontWeight: 600, color: item.negative ? "#f87171" : item.positive ? "#4ade80" : "#f8fafc", fontFamily: "'JetBrains Mono', monospace" }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: item.negative ? "#f87171" : item.positive ? "#34d399" : "#e0e7ff", fontFamily: "'JetBrains Mono', monospace" }}>
             {item.value}
           </span>
         </div>
@@ -533,22 +533,22 @@ const MiniChart = ({ data, keys, colors, labels, height = 220 }) => {
     <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: "auto" }}>
       {gridLines.map((v, i) => (
         <g key={i}>
-          <line x1={padL} y1={getY(v)} x2={w - padR} y2={getY(v)} stroke="#334155" strokeWidth={1} />
-          <text x={padL - 8} y={getY(v) + 4} fill="#94a3b8" fontSize={10} textAnchor="end" fontFamily="'JetBrains Mono', monospace">{fmt(v)}</text>
+          <line x1={padL} y1={getY(v)} x2={w - padR} y2={getY(v)} stroke="#1e1b4b" strokeWidth={1} />
+          <text x={padL - 8} y={getY(v) + 4} fill="#6366f1" fontSize={10} textAnchor="end" fontFamily="'JetBrains Mono', monospace">{fmt(v)}</text>
         </g>
       ))}
       {keys.map((key, ki) => {
         const path = data.map((d, i) => `${i === 0 ? "M" : "L"}${getX(i)},${getY(d[key] || 0)}`).join(" ");
-        return <path key={ki} d={path} fill="none" stroke={colors[ki]} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.95} />;
+        return <path key={ki} d={path} fill="none" stroke={colors[ki]} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />;
       })}
       {data.filter((_, i) => i % Math.ceil(data.length / 8) === 0 || i === data.length - 1).map((d, i) => (
-        <text key={i} x={getX(d.year - 1)} y={h - 10} fill="#94a3b8" fontSize={10} textAnchor="middle" fontFamily="'JetBrains Mono', monospace">{d.year}</text>
+        <text key={i} x={getX(d.year - 1)} y={h - 10} fill="#6366f1" fontSize={10} textAnchor="middle" fontFamily="'JetBrains Mono', monospace">{d.year}</text>
       ))}
       <g transform={`translate(${padL + 10}, ${padT + 10})`}>
         {labels.map((label, i) => (
           <g key={i} transform={`translate(${i * 140}, 0)`}>
             <rect width={12} height={3} rx={1.5} fill={colors[i]} y={-2} />
-            <text x={16} y={3} fill="#e2e8f0" fontSize={10}>{label}</text>
+            <text x={16} y={3} fill="#c7d2fe" fontSize={10}>{label}</text>
           </g>
         ))}
       </g>
@@ -570,32 +570,32 @@ const SensitivityChart = ({ data, xLabel }) => {
   const getY = (val) => padT + chartH - ((val - minVal) / range) * chartH;
   const gridLines = [0, 0.25, 0.5, 0.75, 1].map((f) => minVal + f * range);
   const tracks = [
-    { key: "track1", color: "#4ade80", label: "🏠 רכישה" },
+    { key: "track1", color: "#34d399", label: "🏠 רכישה" },
     { key: "track2", color: "#60a5fa", label: "💰 תזרימי" },
-    { key: "track3", color: "#fbbf24", label: "🚀 צמיחה" },
+    { key: "track3", color: "#f59e0b", label: "🚀 צמיחה" },
   ];
 
   return (
     <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: "auto" }}>
       {gridLines.map((v, i) => (
         <g key={i}>
-          <line x1={padL} y1={getY(v)} x2={w - padR} y2={getY(v)} stroke="#334155" strokeWidth={1} />
-          <text x={padL - 8} y={getY(v) + 4} fill="#94a3b8" fontSize={10} textAnchor="end" fontFamily="'JetBrains Mono', monospace">{fmt(v)}</text>
+          <line x1={padL} y1={getY(v)} x2={w - padR} y2={getY(v)} stroke="#1e1b4b" strokeWidth={1} />
+          <text x={padL - 8} y={getY(v) + 4} fill="#6366f1" fontSize={10} textAnchor="end" fontFamily="'JetBrains Mono', monospace">{fmt(v)}</text>
         </g>
       ))}
       {tracks.map(({ key, color }) => {
         const path = data.map((d, i) => `${i === 0 ? "M" : "L"}${getX(i)},${getY(d[key])}`).join(" ");
-        return <path key={key} d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.95} />;
+        return <path key={key} d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />;
       })}
       {data.map((d, i) => (
-        <text key={i} x={getX(i)} y={h - 28} fill="#94a3b8" fontSize={10} textAnchor="middle" fontFamily="'JetBrains Mono', monospace">{d.value}%</text>
+        <text key={i} x={getX(i)} y={h - 28} fill="#6366f1" fontSize={10} textAnchor="middle" fontFamily="'JetBrains Mono', monospace">{d.value}%</text>
       ))}
       <text x={w / 2} y={h - 8} fill="#94a3b8" fontSize={10} textAnchor="middle">{xLabel}</text>
       <g transform={`translate(${padL + 10}, ${padT + 10})`}>
         {tracks.map(({ color, label }, i) => (
           <g key={i} transform={`translate(${i * 140}, 0)`}>
             <rect width={12} height={3} rx={1.5} fill={color} y={-2} />
-            <text x={16} y={3} fill="#e2e8f0" fontSize={10}>{label}</text>
+            <text x={16} y={3} fill="#c7d2fe" fontSize={10}>{label}</text>
           </g>
         ))}
       </g>
@@ -638,8 +638,8 @@ const YearlyTable = ({ t1, t2, t3, showReal, cpiRate }) => {
         <button
           onClick={exportCSV}
           style={{
-            padding: "6px 14px", borderRadius: 8, border: "1px solid #475569",
-            background: "rgba(129,140,248,0.1)", color: "#a78bfa", fontSize: 12,
+            padding: "6px 14px", borderRadius: 8, border: "1px solid #4338ca",
+            background: "rgba(99,102,241,0.1)", color: "#a5b4fc", fontSize: 12,
             fontWeight: 600, cursor: "pointer",
           }}
         >
@@ -649,9 +649,9 @@ const YearlyTable = ({ t1, t2, t3, showReal, cpiRate }) => {
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
           <thead>
-            <tr style={{ borderBottom: "2px solid #334155" }}>
+            <tr style={{ borderBottom: "1px solid #1e1b4b" }}>
               {["שנה", "🏠 רכישה", "💰 תזרימי", "🚀 צמיחה", "הפרש 1-2", "הפרש 1-3"].map((h, i) => (
-                <th key={i} style={{ padding: "10px 6px", color: "#e2e8f0", fontWeight: 600, textAlign: i === 0 ? "right" : "center", fontFamily: "'JetBrains Mono', monospace" }}>{h}</th>
+                <th key={i} style={{ padding: "8px 6px", color: "#6366f1", fontWeight: 600, textAlign: i === 0 ? "right" : "center", fontFamily: "'JetBrains Mono', monospace" }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -664,15 +664,15 @@ const YearlyTable = ({ t1, t2, t3, showReal, cpiRate }) => {
               const diff12 = v1 - v2;
               const diff13 = v1 - v3;
               return (
-                <tr key={i} style={{ borderBottom: "1px solid #1e293b", background: i % 2 === 0 ? "rgba(51,65,85,0.3)" : "transparent" }}>
-                  <td style={{ padding: "7px 6px", color: "#a78bfa", fontWeight: 700, fontFamily: "'JetBrains Mono'" }}>{y}</td>
-                  <td style={{ padding: "7px 6px", color: "#4ade80", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>{fmt(v1)}</td>
+                <tr key={i} style={{ borderBottom: "1px solid #0f0c32", background: i % 2 === 0 ? "rgba(99,102,241,0.03)" : "transparent" }}>
+                  <td style={{ padding: "7px 6px", color: "#6366f1", fontWeight: 700, fontFamily: "'JetBrains Mono'" }}>{y}</td>
+                  <td style={{ padding: "7px 6px", color: "#34d399", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>{fmt(v1)}</td>
                   <td style={{ padding: "7px 6px", color: "#60a5fa", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>{fmt(v2)}</td>
-                  <td style={{ padding: "7px 6px", color: "#fbbf24", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>{fmt(v3)}</td>
-                  <td style={{ padding: "7px 6px", color: diff12 >= 0 ? "#4ade80" : "#f87171", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>
+                  <td style={{ padding: "7px 6px", color: "#f59e0b", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>{fmt(v3)}</td>
+                  <td style={{ padding: "7px 6px", color: diff12 >= 0 ? "#34d399" : "#f87171", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>
                     {diff12 >= 0 ? "+" : ""}{fmt(diff12)}
                   </td>
-                  <td style={{ padding: "7px 6px", color: diff13 >= 0 ? "#4ade80" : "#f87171", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>
+                  <td style={{ padding: "7px 6px", color: diff13 >= 0 ? "#34d399" : "#f87171", textAlign: "center", fontFamily: "'JetBrains Mono'" }}>
                     {diff13 >= 0 ? "+" : ""}{fmt(diff13)}
                   </td>
                 </tr>
@@ -796,33 +796,32 @@ export default function InvestmentCalculator() {
   ];
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)", color: "#f8fafc", fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif", direction: "rtl" }}>
+    <div style={{ minHeight: "100vh", background: "linear-gradient(145deg, #0a0826 0%, #0f0c32 40%, #130f3d 100%)", color: "#e0e7ff", fontFamily: "'Segoe UI', 'Helvetica Neue', sans-serif", direction: "rtl" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
-        input[type="range"]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #a78bfa); border: 3px solid #0f172a; cursor: pointer; box-shadow: 0 0 12px rgba(129,140,248,0.5); }
-        input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #a78bfa); border: 3px solid #0f172a; cursor: pointer; }
-        * { scrollbar-width: thin; scrollbar-color: #475569 transparent; }
-        *::-webkit-scrollbar { width: 6px; } *::-webkit-scrollbar-track { background: transparent; } *::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+        input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #6366f1; border: 3px solid #0f0c32; cursor: pointer; box-shadow: 0 0 10px rgba(99,102,241,0.5); }
+        input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #6366f1; border: 3px solid #0f0c32; cursor: pointer; }
+        * { scrollbar-width: thin; scrollbar-color: #312e81 transparent; }
+        *::-webkit-scrollbar { width: 6px; } *::-webkit-scrollbar-track { background: transparent; } *::-webkit-scrollbar-thumb { background: #312e81; border-radius: 3px; }
       `}</style>
 
       {/* Header */}
-      <div style={{ padding: "32px 24px 20px", borderBottom: "1px solid #334155", background: "linear-gradient(180deg, rgba(129,140,248,0.06) 0%, transparent 100%)" }}>
-        <div style={{ height: 3, width: 60, background: "linear-gradient(90deg, #818cf8, #a78bfa)", borderRadius: 2, marginBottom: 16 }} />
-        <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, background: "linear-gradient(135deg, #f8fafc, #a78bfa, #818cf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", letterSpacing: "-0.5px" }}>
+      <div style={{ padding: "28px 24px 20px", borderBottom: "1px solid #1e1b4b" }}>
+        <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, background: "linear-gradient(135deg, #a5b4fc, #6366f1, #818cf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", letterSpacing: "-0.5px" }}>
           השוואת מסלולי השקעה
         </h1>
-        <p style={{ margin: "8px 0 0", fontSize: 14, color: "#94a3b8" }}>
+        <p style={{ margin: "6px 0 0", fontSize: 13, color: "#6366f1" }}>
           רכישת דירה vs. השכרה + השקעות — {params.years} שנים
         </p>
       </div>
 
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "1px solid #334155", padding: "0 16px", background: "rgba(15,23,42,0.5)" }}>
+      <div style={{ display: "flex", borderBottom: "1px solid #1e1b4b", padding: "0 16px" }}>
         {tabs.map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
-            flex: 1, padding: "14px 8px", border: "none", background: activeTab === tab.id ? "rgba(129,140,248,0.08)" : "transparent",
-            color: activeTab === tab.id ? "#a78bfa" : "#64748b", fontSize: 13, fontWeight: activeTab === tab.id ? 700 : 500,
-            cursor: "pointer", borderBottom: activeTab === tab.id ? "2px solid #818cf8" : "2px solid transparent", transition: "all 0.2s", direction: "rtl",
+            flex: 1, padding: "12px 8px", border: "none", background: "transparent",
+            color: activeTab === tab.id ? "#a5b4fc" : "#4338ca", fontSize: 12, fontWeight: activeTab === tab.id ? 700 : 500,
+            cursor: "pointer", borderBottom: activeTab === tab.id ? "2px solid #6366f1" : "2px solid transparent", transition: "all 0.2s", direction: "rtl",
           }}>
             {tab.icon} {tab.label}
           </button>
@@ -837,17 +836,16 @@ export default function InvestmentCalculator() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 20 }}>
               {sections.map((s) => (
                 <button key={s.id} onClick={() => setExpandedSection(expandedSection === s.id ? "" : s.id)} style={{
-                  padding: "8px 16px", borderRadius: 20,
-                  border: expandedSection === s.id ? "1px solid #818cf8" : "1px solid #334155",
-                  background: expandedSection === s.id ? "rgba(129,140,248,0.15)" : "rgba(30,41,59,0.5)",
-                  color: expandedSection === s.id ? "#a78bfa" : "#94a3b8", fontSize: 12, fontWeight: 600, cursor: "pointer", transition: "all 0.2s",
-                  boxShadow: expandedSection === s.id ? "0 2px 8px rgba(129,140,248,0.2)" : "none",
+                  padding: "6px 14px", borderRadius: 20,
+                  border: expandedSection === s.id ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                  background: expandedSection === s.id ? "rgba(99,102,241,0.15)" : "rgba(15,12,50,0.5)",
+                  color: expandedSection === s.id ? "#a5b4fc" : "#6366f1", fontSize: 12, fontWeight: 600, cursor: "pointer", transition: "all 0.2s",
                 }}>{s.label}</button>
               ))}
             </div>
 
             {expandedSection === "general" && (
-              <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+              <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
                 <SliderInput label="תקופת חיסכון (שנים)" value={params.years} onChange={(v) => updateParam("years", v)} min={5} max={40} suffix=" שנים" />
                 <SliderInput label="הון התחלתי" value={params.initialCapital} onChange={(v) => updateParam("initialCapital", v)} min={100000} max={3000000} step={50000} format={fmtFull} />
                 <SliderInput label="הכנסה חודשית פנויה" value={params.monthlyIncome} onChange={(v) => updateParam("monthlyIncome", v)} min={1000} max={30000} step={500} format={fmtFull} info="ההכנסה החודשית הפנויה להשקעה, לאחר כל ההוצאות השוטפות" />
@@ -857,34 +855,34 @@ export default function InvestmentCalculator() {
             )}
 
             {expandedSection === "track1" && (
-              <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+              <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
                 <SliderInput label="מחיר דירה" value={params.apartmentPrice} onChange={(v) => updateParam("apartmentPrice", v)} min={500000} max={5000000} step={50000} format={fmtFull} />
                 <SliderInput label="תקופת משכנתה" value={params.mortgageYears} onChange={onMortgageYearsChange} min={4} max={MAX_MORTGAGE_YEARS} step={1} suffix=" שנים" info="עד 30 שנה. שינוי התקופה מעדכן את ההחזר החודשי אוטומטית (שפיצר)" />
                 <SliderInput label="החזר חודשי משכנתה" value={Math.round(mortgageInfo.monthlyPayment)} onChange={onMortgagePaymentChange} min={mortgageMinPayment} max={Math.round(spitzerPMT(mortgagePrincipal, avgMortgageRate, 4 * 12))} step={100} format={fmtFull} info="שינוי ההחזר מעדכן את תקופת המשכנתה. לא ניתן להגדיר החזר שיאריך את המשכנתה מעל 30 שנה" />
-                <div style={{ background: "rgba(129,140,248,0.1)", borderRadius: 10, padding: 14, marginBottom: 16, border: "1px solid #334155" }}>
-                  <div style={{ fontSize: 12, color: "#818cf8", marginBottom: 6 }}>פירוט משכנתה — לוח שפיצר</div>
+                <div style={{ background: "rgba(99,102,241,0.08)", borderRadius: 10, padding: 14, marginBottom: 16, border: "1px solid #1e1b4b" }}>
+                  <div style={{ fontSize: 12, color: "#6366f1", marginBottom: 6 }}>פירוט משכנתה — לוח שפיצר</div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 12 }}>
-                    <div><span style={{ color: "#94a3b8" }}>סכום: </span><span style={{ color: "#f8fafc", fontFamily: "'JetBrains Mono'" }}>{fmtFull(mortgagePrincipal)}</span></div>
-                    <div><span style={{ color: "#94a3b8" }}>משך: </span><span style={{ color: "#f8fafc", fontFamily: "'JetBrains Mono'" }}>{params.mortgageYears} שנים</span></div>
-                    <div><span style={{ color: "#94a3b8" }}>החזר חודשי: </span><span style={{ color: "#a78bfa", fontFamily: "'JetBrains Mono'", fontWeight: 700 }}>{fmtFull(mortgageInfo.monthlyPayment)}</span></div>
-                    <div><span style={{ color: "#94a3b8" }}>סה"כ תשלום: </span><span style={{ color: "#f8fafc", fontFamily: "'JetBrains Mono'" }}>{fmtFull(mortgageInfo.totalPaid)}</span></div>
+                    <div><span style={{ color: "#94a3b8" }}>סכום: </span><span style={{ color: "#e0e7ff", fontFamily: "'JetBrains Mono'" }}>{fmtFull(mortgagePrincipal)}</span></div>
+                    <div><span style={{ color: "#94a3b8" }}>משך: </span><span style={{ color: "#e0e7ff", fontFamily: "'JetBrains Mono'" }}>{params.mortgageYears} שנים</span></div>
+                    <div><span style={{ color: "#94a3b8" }}>החזר חודשי: </span><span style={{ color: "#a5b4fc", fontFamily: "'JetBrains Mono'", fontWeight: 700 }}>{fmtFull(mortgageInfo.monthlyPayment)}</span></div>
+                    <div><span style={{ color: "#94a3b8" }}>סה"כ תשלום: </span><span style={{ color: "#e0e7ff", fontFamily: "'JetBrains Mono'" }}>{fmtFull(mortgageInfo.totalPaid)}</span></div>
                     <div><span style={{ color: "#94a3b8" }}>סה"כ ריבית: </span><span style={{ color: "#f87171", fontFamily: "'JetBrains Mono'" }}>{fmtFull(mortgageInfo.totalInterest)}</span></div>
-                    <div><span style={{ color: "#94a3b8" }}>ריבית ממוצעת: </span><span style={{ color: "#f8fafc", fontFamily: "'JetBrains Mono'" }}>{avgMortgageRate.toFixed(1)}%</span></div>
+                    <div><span style={{ color: "#94a3b8" }}>ריבית ממוצעת: </span><span style={{ color: "#e0e7ff", fontFamily: "'JetBrains Mono'" }}>{avgMortgageRate.toFixed(1)}%</span></div>
                   </div>
-                  <div style={{ marginTop: 8, fontSize: 11, color: "#818cf8" }}>הרכב: ⅓ פריים ({params.mortgagePrimeRate}%) | ⅓ קבועה ({params.mortgageFixedRate}%) | ⅓ צמוד מדד ({params.mortgageCpiRate}%)</div>
+                  <div style={{ marginTop: 8, fontSize: 11, color: "#6366f1" }}>הרכב: ⅓ פריים ({params.mortgagePrimeRate}%) | ⅓ קבועה ({params.mortgageFixedRate}%) | ⅓ צמוד מדד ({params.mortgageCpiRate}%)</div>
                 </div>
                 <SliderInput label="עליית ערך דירה שנתית" value={params.apartmentAppreciation} onChange={(v) => updateParam("apartmentAppreciation", v)} min={0} max={8} step={0.5} suffix="%" info="ממוצע היסטורי בישראל: 3-5% נומינלי. תלוי מאוד באזור ובתקופה" />
                 <SliderInput label="עלויות אחזקה (% משווי)" value={params.maintenancePctOfValue} onChange={(v) => updateParam("maintenancePctOfValue", v)} min={0.5} max={3} step={0.1} suffix="%" info="כולל: ארנונה (~₪300-600/חודש), ועד בית (~₪200-400), ביטוח (~₪100), תחזוקה ותיקונים (~₪200-500). לדירה ממוצעת במרכז: 1-1.5% משווי הנכס" />
-                <div style={{ fontSize: 12, color: "#94a3b8", padding: "6px 12px", background: "rgba(129,140,248,0.08)", borderRadius: 8 }}>
-                  עלות אחזקה חודשית משוערכת: <strong style={{ color: "#f8fafc" }}>{fmtFull(params.apartmentPrice * (params.maintenancePctOfValue / 100) / 12)}</strong>/חודש
+                <div style={{ fontSize: 12, color: "#94a3b8", padding: "6px 12px", background: "rgba(99,102,241,0.05)", borderRadius: 8 }}>
+                  עלות אחזקה חודשית משוערכת: <strong style={{ color: "#e0e7ff" }}>{fmtFull(params.apartmentPrice * (params.maintenancePctOfValue / 100) / 12)}</strong>/חודש
                 </div>
               </div>
             )}
 
             {expandedSection === "track2_3" && (
-              <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+              <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
                 <SliderInput label="שכירות חודשית" value={params.monthlyRent} onChange={(v) => updateParam("monthlyRent", v)} min={1500} max={12000} step={100} format={fmtFull} />
-                <button onClick={() => setShowRentPresets(!showRentPresets)} style={{ display: "block", margin: "-8px 0 16px", background: "none", border: "none", color: "#818cf8", fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
+                <button onClick={() => setShowRentPresets(!showRentPresets)} style={{ display: "block", margin: "-8px 0 16px", background: "none", border: "none", color: "#6366f1", fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
                   {showRentPresets ? "הסתר" : "הצג"} ערכי ייחוס לשכ"ד
                 </button>
                 {showRentPresets && (
@@ -892,12 +890,12 @@ export default function InvestmentCalculator() {
                     {RENT_PRESETS.map((p) => (
                       <button key={p.value} onClick={() => updateParam("monthlyRent", p.value)} style={{
                         padding: "8px 12px", borderRadius: 8,
-                        border: params.monthlyRent === p.value ? "1px solid #818cf8" : "1px solid #334155",
-                        background: params.monthlyRent === p.value ? "rgba(129,140,248,0.15)" : "rgba(30,41,59,0.5)",
-                        color: "#f8fafc", cursor: "pointer", textAlign: "right", direction: "rtl",
+                        border: params.monthlyRent === p.value ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                        background: params.monthlyRent === p.value ? "rgba(99,102,241,0.15)" : "rgba(15,12,50,0.5)",
+                        color: "#e0e7ff", cursor: "pointer", textAlign: "right", direction: "rtl",
                       }}>
                         <div style={{ fontSize: 12, fontWeight: 600 }}>{p.label}</div>
-                        <div style={{ fontSize: 11, color: "#818cf8" }}>{fmtFull(p.value)} — {p.desc}</div>
+                        <div style={{ fontSize: 11, color: "#6366f1" }}>{fmtFull(p.value)} — {p.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -909,9 +907,9 @@ export default function InvestmentCalculator() {
             )}
 
             {expandedSection === "investment" && (
-              <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+              <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
                 <SliderInput label="תשואת השקעה תזרימית" value={params.cashflowYield} onChange={(v) => updateParam("cashflowYield", v)} min={1} max={10} step={0.5} suffix="%" />
-                <button onClick={() => setShowYieldPresets(!showYieldPresets)} style={{ display: "block", margin: "-8px 0 16px", background: "none", border: "none", color: "#818cf8", fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
+                <button onClick={() => setShowYieldPresets(!showYieldPresets)} style={{ display: "block", margin: "-8px 0 16px", background: "none", border: "none", color: "#6366f1", fontSize: 12, cursor: "pointer", textDecoration: "underline", padding: 0 }}>
                   {showYieldPresets ? "הסתר" : "הצג"} ערכי ייחוס לתשואות
                 </button>
                 {showYieldPresets && (
@@ -919,15 +917,15 @@ export default function InvestmentCalculator() {
                     {CASHFLOW_PRESETS.map((p) => (
                       <button key={p.yield} onClick={() => updateParam("cashflowYield", p.yield)} style={{
                         padding: "8px 12px", borderRadius: 8,
-                        border: params.cashflowYield === p.yield ? "1px solid #818cf8" : "1px solid #334155",
-                        background: params.cashflowYield === p.yield ? "rgba(129,140,248,0.15)" : "rgba(30,41,59,0.5)",
-                        color: "#f8fafc", cursor: "pointer", textAlign: "right", display: "flex", justifyContent: "space-between", alignItems: "center", direction: "rtl",
+                        border: params.cashflowYield === p.yield ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                        background: params.cashflowYield === p.yield ? "rgba(99,102,241,0.15)" : "rgba(15,12,50,0.5)",
+                        color: "#e0e7ff", cursor: "pointer", textAlign: "right", display: "flex", justifyContent: "space-between", alignItems: "center", direction: "rtl",
                       }}>
                         <div>
                           <div style={{ fontSize: 12, fontWeight: 600 }}>{p.label}</div>
                           <div style={{ fontSize: 11, color: "#94a3b8" }}>{p.desc}</div>
                         </div>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: "#818cf8", fontFamily: "'JetBrains Mono'" }}>{p.yield}%</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, color: "#6366f1", fontFamily: "'JetBrains Mono'" }}>{p.yield}%</div>
                       </button>
                     ))}
                   </div>
@@ -938,10 +936,10 @@ export default function InvestmentCalculator() {
             )}
 
             {expandedSection === "tax" && (
-              <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+              <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
                 <SliderInput label="מס רווחי הון (מסלול 3)" value={params.capitalGainsTax} onChange={(v) => updateParam("capitalGainsTax", v)} min={0} max={40} suffix="%" info="בישראל: 25% על רווחי הון ריאליים. רלוונטי למסלול 3 בשנת המעבר" />
                 <div style={{ marginBottom: 16 }}>
-                  <div style={{ fontSize: 13, color: "#e2e8f0", fontWeight: 500, marginBottom: 8, display: "flex", alignItems: "center" }}>
+                  <div style={{ fontSize: 13, color: "#c7d2fe", fontWeight: 500, marginBottom: 8, display: "flex", alignItems: "center" }}>
                     מסלול מיסוי הכנסה משכירות
                     <InfoTooltip text="3 מסלולי מיסוי בחוק הישראלי: (1) פטור — עד תקרה, עם נוסחת הפחתה מעליה. (2) 10% אחיד — על כל ההכנסה, ללא ניכויים. (3) שולי — לפי מדרגות מס הכנסה, עם ניכוי הוצאות (~30%)." />
                   </div>
@@ -953,9 +951,9 @@ export default function InvestmentCalculator() {
                     ].map((route) => (
                       <button key={route.id} onClick={() => updateParam("rentalTaxRoute", route.id)} style={{
                         padding: "8px 10px", borderRadius: 8, textAlign: "center",
-                        border: params.rentalTaxRoute === route.id ? "1px solid #818cf8" : "1px solid #334155",
-                        background: params.rentalTaxRoute === route.id ? "rgba(129,140,248,0.15)" : "rgba(30,41,59,0.5)",
-                        color: params.rentalTaxRoute === route.id ? "#a78bfa" : "#94a3b8",
+                        border: params.rentalTaxRoute === route.id ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                        background: params.rentalTaxRoute === route.id ? "rgba(99,102,241,0.15)" : "rgba(15,12,50,0.5)",
+                        color: params.rentalTaxRoute === route.id ? "#a5b4fc" : "#6366f1",
                         fontSize: 12, fontWeight: 600, cursor: "pointer",
                       }}>
                         <div>{route.label}</div>
@@ -969,7 +967,7 @@ export default function InvestmentCalculator() {
                   <SliderInput label="שיעור מס שולי" value={params.marginalTaxRate} onChange={(v) => updateParam("marginalTaxRate", v)} min={10} max={50} suffix="%" info="שיעור המס השולי שלך. תלוי בהכנסה הכוללת. מדרגות 2024: 10%/14%/20%/31%/35%/47%/50%" />
                 )}
 
-                <div style={{ height: 1, background: "#334155", margin: "16px 0" }} />
+                <div style={{ height: 1, background: "#1e1b4b", margin: "16px 0" }} />
 
                 <Toggle
                   label={'מסלול 2: השקעות תזרימיות הן נדל"ן'}
@@ -982,11 +980,11 @@ export default function InvestmentCalculator() {
                   <SliderInput label={'מס שבח — מסלול 2 (נדל"ן להשקעה)'} value={params.masShevaTrack2Rate} onChange={(v) => updateParam("masShevaTrack2Rate", v)} min={0} max={40} suffix="%" info={'25% על הרווח הריאלי (מעל CPI). אין פטור דירה יחידה בנדל"ן להשקעה. מחושב בסוף התקופה'} />
                 )}
 
-                <div style={{ fontSize: 12, color: "#94a3b8", padding: "10px 12px", background: "rgba(129,140,248,0.08)", borderRadius: 8, marginTop: 8 }}>
-                  <div style={{ fontWeight: 600, color: "#a78bfa", marginBottom: 6 }}>מס רכישה (מחושב אוטומטית):</div>
-                  <div style={{ marginBottom: 4 }}>מסלול 1 — דירה ראשונה: <strong style={{ color: "#f8fafc" }}>{fmtFull(calcPurchaseTax(params.apartmentPrice, true))}</strong></div>
-                  <div style={{ marginBottom: 4 }}>מסלול 2 — נדל"ן להשקעה (8%): <strong style={{ color: params.cashflowIsRealEstate ? "#f8fafc" : "#64748b" }}>{params.cashflowIsRealEstate ? fmtFull(calcPurchaseTax(params.initialCapital, false)) : "לא רלוונטי"}</strong></div>
-                  <div style={{ marginTop: 8, padding: "6px 10px", background: "rgba(74,222,128,0.1)", borderRadius: 6, color: "#4ade80", fontSize: 11 }}>
+                <div style={{ fontSize: 12, color: "#94a3b8", padding: "10px 12px", background: "rgba(99,102,241,0.05)", borderRadius: 8, marginTop: 8 }}>
+                  <div style={{ fontWeight: 600, color: "#a5b4fc", marginBottom: 6 }}>מס רכישה (מחושב אוטומטית):</div>
+                  <div style={{ marginBottom: 4 }}>מסלול 1 — דירה ראשונה: <strong style={{ color: "#e0e7ff" }}>{fmtFull(calcPurchaseTax(params.apartmentPrice, true))}</strong></div>
+                  <div style={{ marginBottom: 4 }}>מסלול 2 — נדל"ן להשקעה (8%): <strong style={{ color: params.cashflowIsRealEstate ? "#e0e7ff" : "#4338ca" }}>{params.cashflowIsRealEstate ? fmtFull(calcPurchaseTax(params.initialCapital, false)) : "לא רלוונטי"}</strong></div>
+                  <div style={{ marginTop: 8, padding: "6px 10px", background: "rgba(52,211,153,0.08)", borderRadius: 6, color: "#34d399", fontSize: 11 }}>
                     מס שבח מסלול 1: פטור מלא — דירה יחידה (ס' 49ב לחוק)
                   </div>
                 </div>
@@ -995,8 +993,8 @@ export default function InvestmentCalculator() {
 
             <button onClick={() => setActiveTab("results")} style={{
               width: "100%", marginTop: 20, padding: "14px 20px", borderRadius: 12, border: "none",
-              background: "linear-gradient(135deg, #6366f1, #818cf8, #a78bfa)", color: "#fff",
-              fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 24px rgba(129,140,248,0.4)", letterSpacing: "0.3px",
+              background: "linear-gradient(135deg, #4f46e5, #6366f1)", color: "#fff",
+              fontSize: 15, fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 20px rgba(99,102,241,0.4)",
             }}>
               הצג תוצאות
             </button>
@@ -1007,10 +1005,10 @@ export default function InvestmentCalculator() {
         {activeTab === "results" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {/* Real/Nominal toggle */}
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 12, padding: "12px 16px", border: "1px solid #334155", backdropFilter: "blur(12px)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 12, padding: "12px 16px", border: "1px solid #1e1b4b", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>הצג בערכים ריאליים</div>
-                <div style={{ fontSize: 11, color: "#818cf8", marginTop: 2 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: "#c7d2fe" }}>הצג בערכים ריאליים</div>
+                <div style={{ fontSize: 11, color: "#6366f1", marginTop: 2 }}>
                   {showRealValues ? `מוצג בערכי היום — מנוכה אינפלציה ${params.cpiRate}%/שנה` : "מוצג נומינלי — ערכים עתידיים ללא ניכוי אינפלציה"}
                 </div>
               </div>
@@ -1020,7 +1018,7 @@ export default function InvestmentCalculator() {
             <SummaryCard
               title="מסלול 1 — רכישת דירה למגורים"
               icon="🏠"
-              color="#4ade80"
+              color="#34d399"
               highlight={{
                 label: `שווי נכסים כולל${showRealValues ? " (ריאלי)" : ""}`,
                 value: D(track1.summary.totalAssets),
@@ -1061,7 +1059,7 @@ export default function InvestmentCalculator() {
             <SummaryCard
               title="מסלול 3 — שכירות + צמיחה → תזרימי"
               icon="🚀"
-              color="#fbbf24"
+              color="#f59e0b"
               highlight={{
                 label: `שווי נכסים כולל${showRealValues ? " (ריאלי)" : ""}`,
                 value: D(track3.summary.totalAssets),
@@ -1077,30 +1075,30 @@ export default function InvestmentCalculator() {
             />
 
             {/* Comparison */}
-            <div style={{ background: "linear-gradient(135deg, rgba(129,140,248,0.1), rgba(167,139,250,0.08))", border: "1px solid #475569", borderRadius: 14, padding: 20, boxShadow: "0 4px 24px rgba(0,0,0,0.2)" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 700, color: "#a78bfa" }}>השוואה מסכמת</h3>
+            <div style={{ background: "linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1))", border: "1px solid #4338ca", borderRadius: 14, padding: 20 }}>
+              <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 700, color: "#a5b4fc" }}>השוואה מסכמת</h3>
               <div style={{ display: "grid", gridTemplateColumns: "auto 1fr 1fr 1fr", gap: "8px 16px", fontSize: 12 }}>
-                <div style={{ fontWeight: 700, color: "#94a3b8" }}></div>
-                <div style={{ fontWeight: 700, color: "#4ade80", textAlign: "center" }}>🏠 רכישה</div>
+                <div style={{ fontWeight: 700, color: "#6366f1" }}></div>
+                <div style={{ fontWeight: 700, color: "#34d399", textAlign: "center" }}>🏠 רכישה</div>
                 <div style={{ fontWeight: 700, color: "#60a5fa", textAlign: "center" }}>💰 תזרימי</div>
-                <div style={{ fontWeight: 700, color: "#fbbf24", textAlign: "center" }}>🚀 צמיחה</div>
+                <div style={{ fontWeight: 700, color: "#f59e0b", textAlign: "center" }}>🚀 צמיחה</div>
 
                 <div style={{ color: "#94a3b8" }}>שווי כולל{showRealValues ? "*" : ""}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#f8fafc" }}>{Df(track1.summary.totalAssets)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#f8fafc" }}>{Df(track2.summary.totalAssets)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#f8fafc" }}>{Df(track3.summary.totalAssets)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#e0e7ff" }}>{Df(track1.summary.totalAssets)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#e0e7ff" }}>{Df(track2.summary.totalAssets)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: "#e0e7ff" }}>{Df(track3.summary.totalAssets)}</div>
 
                 <div style={{ color: "#94a3b8" }}>נטו חודשי{showRealValues ? "*" : ""}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track1.summary.netMonthlyIncome >= 0 ? "#4ade80" : "#f87171" }}>{D(track1.summary.netMonthlyIncome)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track2.summary.netMonthlyIncome >= 0 ? "#4ade80" : "#f87171" }}>{D(track2.summary.netMonthlyIncome)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track3.summary.netMonthlyIncome >= 0 ? "#4ade80" : "#f87171" }}>{D(track3.summary.netMonthlyIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track1.summary.netMonthlyIncome >= 0 ? "#34d399" : "#f87171" }}>{D(track1.summary.netMonthlyIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track2.summary.netMonthlyIncome >= 0 ? "#34d399" : "#f87171" }}>{D(track2.summary.netMonthlyIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", fontWeight: 600, color: track3.summary.netMonthlyIncome >= 0 ? "#34d399" : "#f87171" }}>{D(track3.summary.netMonthlyIncome)}</div>
 
                 <div style={{ color: "#94a3b8" }}>הכנסה פסיבית</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#f8fafc" }}>{D(track1.summary.monthlyPassiveIncome)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#f8fafc" }}>{D(track2.summary.monthlyPassiveIncome)}</div>
-                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#f8fafc" }}>{D(track3.summary.monthlyPassiveIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#e0e7ff" }}>{D(track1.summary.monthlyPassiveIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#e0e7ff" }}>{D(track2.summary.monthlyPassiveIncome)}</div>
+                <div style={{ textAlign: "center", fontFamily: "'JetBrains Mono'", color: "#e0e7ff" }}>{D(track3.summary.monthlyPassiveIncome)}</div>
               </div>
-              {showRealValues && <div style={{ fontSize: 10, color: "#64748b", marginTop: 8 }}>* ערכים ריאליים בכוח קנייה של היום</div>}
+              {showRealValues && <div style={{ fontSize: 10, color: "#4338ca", marginTop: 8 }}>* ערכים ריאליים בכוח קנייה של היום</div>}
 
               {(() => {
                 const best = [
@@ -1109,7 +1107,7 @@ export default function InvestmentCalculator() {
                   { name: "צמיחה", val: track3.summary.totalAssets },
                 ].sort((a, b) => b.val - a.val)[0];
                 return (
-                  <div style={{ marginTop: 14, padding: "10px 14px", background: "rgba(129,140,248,0.1)", borderRadius: 8, fontSize: 13, color: "#a78bfa" }}>
+                  <div style={{ marginTop: 14, padding: "10px 14px", background: "rgba(99,102,241,0.1)", borderRadius: 8, fontSize: 13, color: "#a5b4fc" }}>
                     מסלול <strong>{best.name}</strong> מוביל בשווי נכסים כולל עם <strong>{D(best.val)}</strong>
                   </div>
                 );
@@ -1122,20 +1120,20 @@ export default function InvestmentCalculator() {
         {activeTab === "charts" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {/* Real/Nominal toggle */}
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 12, padding: "10px 16px", border: "1px solid #334155", backdropFilter: "blur(12px)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: 12, color: "#e2e8f0" }}>הצג ריאלי (מנוכה אינפלציה)</span>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 12, padding: "10px 16px", border: "1px solid #1e1b4b", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: 12, color: "#c7d2fe" }}>הצג ריאלי (מנוכה אינפלציה)</span>
               <Toggle label="" value={showRealValues} onChange={setShowRealValues} />
             </div>
 
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#a78bfa" }}>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
+              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#a5b4fc" }}>
                 שווי נכסים כולל — השוואת מסלולים{showRealValues ? " (ריאלי)" : ""}
               </h3>
-              <MiniChart data={comparisonData} keys={["track1", "track2", "track3"]} colors={["#4ade80", "#60a5fa", "#fbbf24"]} labels={["🏠 רכישה", "💰 תזרימי", "🚀 צמיחה"]} height={240} />
+              <MiniChart data={comparisonData} keys={["track1", "track2", "track3"]} colors={["#34d399", "#60a5fa", "#f59e0b"]} labels={["🏠 רכישה", "💰 תזרימי", "🚀 צמיחה"]} height={240} />
             </div>
 
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#4ade80" }}>מסלול 1 — פירוט</h3>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
+              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#34d399" }}>מסלול 1 — פירוט</h3>
               <MiniChart
                 data={track1.yearlyData.map((d) => ({
                   year: d.year,
@@ -1144,13 +1142,13 @@ export default function InvestmentCalculator() {
                   mortgageRemaining: showRealValues ? d.mortgageRemaining / Math.pow(1 + params.cpiRate / 100, d.year) : d.mortgageRemaining,
                 }))}
                 keys={["apartmentValue", "investmentPortfolio", "mortgageRemaining"]}
-                colors={["#4ade80", "#818cf8", "#f87171"]}
+                colors={["#34d399", "#6366f1", "#f87171"]}
                 labels={["שווי דירה", "תיק השקעות", "יתרת משכנתה"]}
                 height={200}
               />
             </div>
 
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
               <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#60a5fa" }}>מסלול 2 — פירוט</h3>
               <MiniChart
                 data={track2.yearlyData.map((d) => ({
@@ -1165,8 +1163,8 @@ export default function InvestmentCalculator() {
               />
             </div>
 
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#fbbf24" }}>מסלול 3 — פירוט</h3>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
+              <h3 style={{ margin: "0 0 14px", fontSize: 14, fontWeight: 700, color: "#f59e0b" }}>מסלול 3 — פירוט</h3>
               <MiniChart
                 data={track3.yearlyData.map((d) => ({
                   year: d.year,
@@ -1175,7 +1173,7 @@ export default function InvestmentCalculator() {
                   depositBalance: showRealValues ? d.depositBalance / Math.pow(1 + params.cpiRate / 100, d.year) : d.depositBalance,
                 }))}
                 keys={["growthPortfolio", "cashflowAssets", "depositBalance"]}
-                colors={["#fbbf24", "#60a5fa", "#818cf8"]}
+                colors={["#f59e0b", "#60a5fa", "#818cf8"]}
                 labels={["תיק צמיחה", "נכסים תזרימיים", "פיקדון"]}
                 height={200}
               />
@@ -1188,8 +1186,8 @@ export default function InvestmentCalculator() {
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
 
             {/* ── Sensitivity Analysis ── */}
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, padding: 20, border: "1px solid #334155", backdropFilter: "blur(12px)", boxShadow: "0 2px 16px rgba(0,0,0,0.2)" }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 15, fontWeight: 700, color: "#a78bfa" }}>ניתוח רגישות</h3>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, padding: 20, border: "1px solid #1e1b4b" }}>
+              <h3 style={{ margin: "0 0 16px", fontSize: 15, fontWeight: 700, color: "#a5b4fc" }}>ניתוח רגישות</h3>
 
               {/* Param selector */}
               <div style={{ marginBottom: 16 }}>
@@ -1198,9 +1196,9 @@ export default function InvestmentCalculator() {
                   {Object.entries(SENSITIVITY_PARAMS).map(([key, cfg]) => (
                     <button key={key} onClick={() => setSensitivityParam(key)} style={{
                       padding: "8px 12px", borderRadius: 8,
-                      border: sensitivityParam === key ? "1px solid #818cf8" : "1px solid #334155",
-                      background: sensitivityParam === key ? "rgba(129,140,248,0.15)" : "rgba(30,41,59,0.5)",
-                      color: sensitivityParam === key ? "#a78bfa" : "#94a3b8",
+                      border: sensitivityParam === key ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                      background: sensitivityParam === key ? "rgba(99,102,241,0.15)" : "rgba(15,12,50,0.5)",
+                      color: sensitivityParam === key ? "#a5b4fc" : "#6366f1",
                       fontSize: 12, cursor: "pointer", textAlign: "right",
                     }}>{cfg.label}</button>
                   ))}
@@ -1212,9 +1210,9 @@ export default function InvestmentCalculator() {
                 {["graph", "table"].map((v) => (
                   <button key={v} onClick={() => setSensitivityView(v)} style={{
                     padding: "6px 16px", borderRadius: 8,
-                    border: sensitivityView === v ? "1px solid #818cf8" : "1px solid #334155",
-                    background: sensitivityView === v ? "rgba(129,140,248,0.15)" : "transparent",
-                    color: sensitivityView === v ? "#a78bfa" : "#64748b",
+                    border: sensitivityView === v ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                    background: sensitivityView === v ? "rgba(99,102,241,0.15)" : "transparent",
+                    color: sensitivityView === v ? "#a5b4fc" : "#4338ca",
                     fontSize: 12, fontWeight: 600, cursor: "pointer",
                   }}>{v === "graph" ? "גרף" : "טבלה"}</button>
                 ))}
@@ -1226,12 +1224,12 @@ export default function InvestmentCalculator() {
                 <div style={{ overflowX: "auto" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #334155" }}>
-                        <th style={{ padding: "10px 6px", color: "#e2e8f0", textAlign: "right", fontFamily: "'JetBrains Mono'" }}>{sensitivityConfig.label}</th>
-                        <th style={{ padding: "8px 6px", color: "#4ade80", textAlign: "center" }}>🏠 שווי</th>
+                      <tr style={{ borderBottom: "1px solid #1e1b4b" }}>
+                        <th style={{ padding: "8px 6px", color: "#6366f1", textAlign: "right", fontFamily: "'JetBrains Mono'" }}>{sensitivityConfig.label}</th>
+                        <th style={{ padding: "8px 6px", color: "#34d399", textAlign: "center" }}>🏠 שווי</th>
                         <th style={{ padding: "8px 6px", color: "#60a5fa", textAlign: "center" }}>💰 שווי</th>
-                        <th style={{ padding: "8px 6px", color: "#fbbf24", textAlign: "center" }}>🚀 שווי</th>
-                        <th style={{ padding: "8px 6px", color: "#a78bfa", textAlign: "center" }}>מוביל</th>
+                        <th style={{ padding: "8px 6px", color: "#f59e0b", textAlign: "center" }}>🚀 שווי</th>
+                        <th style={{ padding: "8px 6px", color: "#a5b4fc", textAlign: "center" }}>מוביל</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1239,13 +1237,13 @@ export default function InvestmentCalculator() {
                         const best = Math.max(row.track1, row.track2, row.track3);
                         const isBase = Math.abs(row.value - params[sensitivityParam]) < 0.01;
                         return (
-                          <tr key={i} style={{ borderBottom: "1px solid #1e293b", background: isBase ? "rgba(129,140,248,0.1)" : i % 2 === 0 ? "rgba(51,65,85,0.2)" : "transparent" }}>
-                            <td style={{ padding: "7px 6px", color: isBase ? "#a78bfa" : "#94a3b8", fontWeight: isBase ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>
+                          <tr key={i} style={{ borderBottom: "1px solid #0f0c32", background: isBase ? "rgba(99,102,241,0.08)" : i % 2 === 0 ? "rgba(99,102,241,0.02)" : "transparent" }}>
+                            <td style={{ padding: "7px 6px", color: isBase ? "#a5b4fc" : "#6366f1", fontWeight: isBase ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>
                               {row.value}{sensitivityParam !== "monthlyRent" ? "%" : "₪"} {isBase ? "◀" : ""}
                             </td>
-                            <td style={{ padding: "7px 6px", color: row.track1 === best ? "#4ade80" : "#94a3b8", textAlign: "center", fontWeight: row.track1 === best ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>{fmt(row.track1)}</td>
+                            <td style={{ padding: "7px 6px", color: row.track1 === best ? "#34d399" : "#94a3b8", textAlign: "center", fontWeight: row.track1 === best ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>{fmt(row.track1)}</td>
                             <td style={{ padding: "7px 6px", color: row.track2 === best ? "#60a5fa" : "#94a3b8", textAlign: "center", fontWeight: row.track2 === best ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>{fmt(row.track2)}</td>
-                            <td style={{ padding: "7px 6px", color: row.track3 === best ? "#fbbf24" : "#94a3b8", textAlign: "center", fontWeight: row.track3 === best ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>{fmt(row.track3)}</td>
+                            <td style={{ padding: "7px 6px", color: row.track3 === best ? "#f59e0b" : "#94a3b8", textAlign: "center", fontWeight: row.track3 === best ? 700 : 400, fontFamily: "'JetBrains Mono'" }}>{fmt(row.track3)}</td>
                             <td style={{ padding: "7px 6px", textAlign: "center", fontSize: 13 }}>
                               {row.track1 === best ? "🏠" : row.track2 === best ? "💰" : "🚀"}
                             </td>
@@ -1257,23 +1255,23 @@ export default function InvestmentCalculator() {
                 </div>
               )}
 
-              <div style={{ marginTop: 12, fontSize: 11, color: "#64748b" }}>
+              <div style={{ marginTop: 12, fontSize: 11, color: "#4338ca" }}>
                 ◀ מסמן את הערך הנוכחי בסימולציה. שאר הפרמטרים קבועים.
               </div>
             </div>
 
             {/* ── Yearly Table ── */}
-            <div style={{ background: "rgba(30,41,59,0.6)", borderRadius: 14, border: "1px solid #334155", backdropFilter: "blur(12px)", overflow: "hidden" }}>
+            <div style={{ background: "rgba(15,12,50,0.5)", borderRadius: 14, border: "1px solid #1e1b4b", overflow: "hidden" }}>
               <button
                 onClick={() => setShowYearlyTable(!showYearlyTable)}
                 style={{
                   width: "100%", padding: "16px 20px", background: "transparent", border: "none",
-                  color: "#a78bfa", fontSize: 14, fontWeight: 700, cursor: "pointer",
+                  color: "#a5b4fc", fontSize: 14, fontWeight: 700, cursor: "pointer",
                   display: "flex", justifyContent: "space-between", alignItems: "center", direction: "rtl",
                 }}
               >
                 <span>טבלת נתונים שנתית</span>
-                <span style={{ fontSize: 12, color: "#818cf8" }}>{showYearlyTable ? "▲ הסתר" : "▼ הצג"}</span>
+                <span style={{ fontSize: 12, color: "#6366f1" }}>{showYearlyTable ? "▲ הסתר" : "▼ הצג"}</span>
               </button>
 
               {showYearlyTable && (
@@ -1283,9 +1281,9 @@ export default function InvestmentCalculator() {
                     {["nominal", "real"].map((v) => (
                       <button key={v} onClick={() => setShowRealValues(v === "real")} style={{
                         padding: "6px 16px", borderRadius: 8,
-                        border: (v === "real") === showRealValues ? "1px solid #818cf8" : "1px solid #334155",
-                        background: (v === "real") === showRealValues ? "rgba(129,140,248,0.15)" : "transparent",
-                        color: (v === "real") === showRealValues ? "#a78bfa" : "#64748b",
+                        border: (v === "real") === showRealValues ? "1px solid #6366f1" : "1px solid #1e1b4b",
+                        background: (v === "real") === showRealValues ? "rgba(99,102,241,0.15)" : "transparent",
+                        color: (v === "real") === showRealValues ? "#a5b4fc" : "#4338ca",
                         fontSize: 12, fontWeight: 600, cursor: "pointer",
                       }}>{v === "nominal" ? "נומינלי" : "ריאלי"}</button>
                     ))}
@@ -1304,8 +1302,8 @@ export default function InvestmentCalculator() {
         )}
       </div>
 
-      <div style={{ padding: "24px 24px", borderTop: "1px solid #334155", textAlign: "center", background: "rgba(15,23,42,0.3)" }}>
-        <p style={{ margin: 0, fontSize: 11, color: "#64748b" }}>
+      <div style={{ padding: "20px 24px", borderTop: "1px solid #1e1b4b", textAlign: "center" }}>
+        <p style={{ margin: 0, fontSize: 11, color: "#4338ca" }}>
           ⚠️ כלי זה מיועד להמחשה בלבד ואינו מהווה ייעוץ פיננסי. התייעצו עם יועץ מוסמך לפני קבלת החלטות השקעה.
         </p>
       </div>
